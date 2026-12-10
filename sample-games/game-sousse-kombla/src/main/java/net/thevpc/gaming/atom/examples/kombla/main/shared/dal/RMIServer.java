@@ -13,5 +13,5 @@ public interface RMIServer {
     void moveUp(int playerId)      throws RemoteException;
     void moveDown(int playerId)    throws RemoteException;
     void releaseBomb(int playerId) throws RemoteException;
+    void sendFire (int playerId) throws RemoteException ;
 
-}
