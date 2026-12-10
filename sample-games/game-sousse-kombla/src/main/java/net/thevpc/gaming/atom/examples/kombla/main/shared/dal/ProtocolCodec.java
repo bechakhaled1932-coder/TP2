@@ -8,6 +8,7 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.List;
 
 import net.thevpc.gaming.atom.examples.kombla.main.shared.model.DynamicGameModel;
 import net.thevpc.gaming.atom.examples.kombla.main.shared.model.StartGameInfo;
@@ -26,7 +27,7 @@ public class ProtocolCodec{
             x.writeInt(maze.length);
             x.writeInt(maze[0].length);
             for (int i = 0 ; i < maze.length ; i++){
-                for (int j = 0 ; j< maze[0].length){
+                for (int j = 0 ; j< maze[0].length ; j++){
                     x.writeInt(maze[i][j]);
                 }
             }
