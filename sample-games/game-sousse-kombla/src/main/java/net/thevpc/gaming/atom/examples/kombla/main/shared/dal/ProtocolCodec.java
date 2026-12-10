@@ -5,6 +5,7 @@ import java.io.DataInputStream ;
 import java.io.DataOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -77,10 +78,59 @@ public class ProtocolCodec{
 
     public static void writeSprite(DataOutputStream x , Sprite sprite) throws IOException{
 
+        x.writeInt(sprite.getId());
+        x.writeUTF(sprite.getName());
+        x.writeUTF(sprite.getKind());
+        x.writeInt(sprite.getPlayerId());
+
+        x.writeDouble(sprite.getX());
+        x.writeDouble(sprite.getY());
+        x.writeDouble(sprite.getWidth());
+        x.writeDouble(sprite.getHeight());
+
+        x.writeDouble(sprite.getDirection());
+        x.writeDouble(sprite.getSpeed());
+        x.writeDouble(sprite.getAngularSpeed());
+
+        x.writeInt(sprite.getLife());
+        x.writeInt(sprite.getMaxLife());
+
+        x.writeInt(sprite.getLayer());
+        x.writeInt(sprite.getStyle());
+        x.writeInt(sprite.getSight());
+        x.writeInt(sprite.getMovementStyle());
+
+        x.writeBoolean(sprite.isMoving());
+        x.writeBoolean(sprite.isCrossable());
 
     }
 
     public static Sprite readSprite(DataInputStream x) throws IOException{
+        int id = x.readInt();
+        String name = x.readUTF();
+        String kind = x.readUTF();
+        int playerID = x.readInt();
+
+        double X = x.readDouble();
+        double Y = x.readDouble();
+        double width = x.readDouble();
+        double height = x.readDouble();
+
+        double direction = x.readDouble();
+        double speed = x.readDouble();
+        double angularSpeed = x.readDouble();
+
+        int life = x.readInt();
+        int maxLife = x.readInt();
+
+        int layer = x.readInt();
+        int style = x.readInt();
+        int sight = x.readInt();
+        int mouvementStyle = x.readInt();
+
+        boolean moving = x.readBoolean();
+        boolean corssable = x.readBoolean();
+
 
 
     }
@@ -88,11 +138,32 @@ public class ProtocolCodec{
     //DynamicGameModel
 
     public static void writeDynamicGameModel(DataOutputStream x, DynamicGameModel model) throws IOException{
+        x.writeLong(model.getFrame());
+        List<Player> players = model.getPlayers();
+        x.writeInt(players.size());
+        for (Player p : players){
+            writePlayer(x,p);
+        }
+        List<Sprite> sprites = model.getSprites();
+        for (Sprite s : sprites) {
+            writeSprite(x , s);
+        }
 
 
     }
 
     public static DynamicGameModel readDynamicGameModel(DataInputStream x) throws IOException{
+        long frame = x.readLong();
+        int nPlayers = x.readInt();
+        int nSprites = x.readInt();
+        List<Player> players = new ArrayList<>(nPlayers);
+        List<Sprite> sprites = new ArrayList<>(nSprites);
+        for (int i = 0 ; i < nPlayers ; i++ ){
+            players.add(readPlayer(x)) ;
+        }
+        for (int j = 0 ; j < nSprites ; j++){
+            sprites.add(readSprite(x)) ;
+        }
 
 
     }
