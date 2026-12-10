@@ -7,4 +7,6 @@ import java.rmi.RemoteException;
 
 public interface RMIClient extends Remote {
     void onModelChanged(DynamicGameModel model) throws RemoteException;
+
+    void OnModelChanged(DynamicGameModel model) throws RemoteException;
 }
