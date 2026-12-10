@@ -17,8 +17,7 @@ public class ProtocolCodec{
 
     //StartGameInfo
 
-    public static void writeStartGameInfo(DataOutputStream x , StartGameInfo info){
-        throws IOException{
+    public static void writeStartGameInfo(DataOutputStream x , StartGameInfo info) throws IOException{
             x.writeInt(info.getPlayerId());
             int[][] maze = info.getMaze();
             x.writeInt(maze.length);
@@ -30,10 +29,9 @@ public class ProtocolCodec{
             }
         }
 
-    }
 
-    public static StartGameInfo readStartGameInfo(DataInputStream x){
-        throws IOException{
+
+    public static StartGameInfo readStartGameInfo(DataInputStream x) throws IOException{
             int playerId = x.readInt();
             int rows = x.readInt();
             int cols = x.readInt();
@@ -45,53 +43,48 @@ public class ProtocolCodec{
             }
             return new StartGameInfo(playerId , maze);
 
-        }
+
+
     }
 
     //Player
 
-    public static void writePlayer(OutputStream x , Player player){
-        throws IOException{
+    public static void writePlayer(DataOutputStream x , Player p) throws IOException{
+            x.writeInt(p.getId());
+            x.writeUTF(p.getName());
 
-        }
     }
 
-    public static Player readPlayer(InputStream x){
-        throws IOException{
 
-        }
+    public static Player readPlayer(DataInputStream x) throws IOException{
+            int id = x.readInt() ;
+            String name = x.readUTF();
+
     }
+
 
     //Sprite
 
-    public static void writeSprite(OutputStream x , Sprite sprite){
+    public static void writeSprite(OutputStream x , Sprite sprite) throws IOException{
 
-        throws IOException{
 
-        }
     }
 
-    public static Sprite readSprite(InputStream x){
+    public static Sprite readSprite(InputStream x) throws IOException{
 
-        throws IOException{
 
-        }
     }
 
     //DynamicGameModel
 
-    public static void writeDynamicGameModel(OutputStream x, DynamicGameModel model){
+    public static void writeDynamicGameModel(OutputStream x, DynamicGameModel model) throws IOException{
 
-        throws IOException{
 
-        }
     }
 
-    public static DynamicGameModel readDynamicGameModel(InputStream x){
+    public static DynamicGameModel readDynamicGameModel(InputStream x) throws IOException{
 
-        throws IOException{
 
-        }
     }
 
 }
