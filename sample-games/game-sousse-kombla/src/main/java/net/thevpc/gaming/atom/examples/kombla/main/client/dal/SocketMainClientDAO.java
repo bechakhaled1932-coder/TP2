@@ -30,8 +30,10 @@ public class SocketMainClientDAO implements MainClientDAO {
     @Override
     public StartGameInfo connect() {
         openSocket();
-        sendConnectAndName();
-        StartGameInfo info =readAnswer() ;
+        sendConnectAndName() ;
+        StartGameInfo info = readAnswer() ;
+        startReaderThread() ;
+        return info ;
     }
     private void onLoopReceiveModelChanged() {
         try{
@@ -45,6 +47,11 @@ public class SocketMainClientDAO implements MainClientDAO {
             }
         }catch (EOFException | SocketException e) {
             System.out.println("server gone : " + e);
+        }catch (IOException e ) {
+            e.printStackTrace();
+        }finally {
+            closeQuietly() ;
         }
     }
+    new Thread (this::onLoopReceiveModelChanged , "kombla-reader").start() ;
 }
