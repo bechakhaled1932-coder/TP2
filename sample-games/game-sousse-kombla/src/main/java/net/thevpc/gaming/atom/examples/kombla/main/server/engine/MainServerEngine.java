@@ -37,6 +37,11 @@ public class MainServerEngine extends BaseMainEngine {
                 return new StartGameInfo(playerId, maze);
             }
 
+            public void onModelChanged(){
+                DynamicGameModel m = buildSnapshot();
+                serverDAO.sendModelChanged(m);
+            }
+
             @Override
             public void onReceiveMoveLeft(int playerId) {
                 move(playerId, Orientation.WEST);
